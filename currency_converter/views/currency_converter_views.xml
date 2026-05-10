@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Wizard Form View -->
+    <record id="view_currency_converter_wizard_form" model="ir.ui.view">
+        <field name="name">currency.converter.wizard.form</field>
+        <field name="model">currency.converter.wizard</field>
+        <field name="arch" type="xml">
+            <form string="💰 Currency Converter">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Live Currency Converter</h1>
+                        <p>Use of ExchangeRate-API</p>
+                    </div>
+                    
+                    <group>
+                        <group string="Conversion Details">
+                            <field name="amount" placeholder="Enter amount"/>
+                            <field name="from_currency"/>
+                            <field name="to_currency"/>
+                        </group>
+                        <group string="Result" colspan="2">
+                            <field name="exchange_rate" nolabel="0" />
+                                   <!-- invisible="[('exchange_rate', '=', 0)]"/> -->
+                            <field name="converted_amount" nolabel="0"/>
+                                   <!-- invisible="[('converted_amount', '=', 0)]"/> -->
+                            <field name="rate_source" nolabel="0"/>
+                                   <!-- invisible="[('rate_source', '=', False)]"/> -->
+                        </group>
+                        <group string="Settings">
+                            <field name="use_cache"/>
+                        </group>
+                    </group>
+                    
+                    <footer>
+                        <button name="action_convert" string="💱 Convert Currency" 
+                                type="object" class="btn-primary"/>
+                        <button name="action_clear_cache" string="🗑️ Clear Cache" 
+                                type="object" class="btn-secondary"/>
+                        <button string="❌ Close" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Tree View for Cached Rates -->
+    <record id="view_currency_rate_cache_tree" model="ir.ui.view">
+        <field name="name">currency.rate.cache.tree</field>
+        <field name="model">currency.rate.cache</field>
+        <field name="arch" type="xml">
+            <list string="Cached Exchange Rates">
+                <field name="currency_pair" width="200px;"/>
+                <field name="rate" width="200px;"/>
+                <field name="last_update" width="200px;"/>
+            </list>
+        </field>
+    </record>
+    
+    <!-- Action for Cache -->
+    <record id="action_currency_rate_cache" model="ir.actions.act_window">
+        <field name="name">Cached Rates</field>
+        <field name="res_model">currency.rate.cache</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

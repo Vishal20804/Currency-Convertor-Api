@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Main Menu -->
+    <menuitem id="menu_currency_root" 
+              name="💰 Currency" 
+              sequence="90"/>
+    
+    <!-- Converter Menu -->
+    
+    
+    <!-- Cache Menu (Technical) -->
+    <menuitem id="menu_currency_cache" 
+              name="📊 Rate Cache" 
+              parent="menu_currency_root" 
+              sequence="2"
+              action="action_currency_rate_cache"
+              />
+    
+    <!-- Action for Wizard -->
+    <record id="action_currency_converter_wizard" model="ir.actions.act_window">
+        <field name="name">Currency Converter</field>
+        <field name="res_model">currency.converter.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_currency_converter" 
+              name="💱 Currency Converter" 
+              parent="menu_currency_root" 
+              sequence="10"
+              action="action_currency_converter_wizard"/>
+</odoo>
